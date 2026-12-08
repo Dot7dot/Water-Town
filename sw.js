@@ -1,5 +1,7 @@
 // Offline cache for Water Town. Bump VERSION when files change.
-const VERSION = 'wt-v4';
+// Other apps (e.g. Simple Water Town) live on the same github.io domain, so only caches named "wt-…" are ours.
+const PREFIX = 'wt-';
+const VERSION = `${PREFIX}v5`;
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './css/app.css', './vendor/animate.min.css',
   './vendor/three.module.min.js', './vendor/RoundedBoxGeometry.js',
@@ -13,7 +15,7 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 // Network first for our own files (so updates arrive), cache as fallback when offline.
